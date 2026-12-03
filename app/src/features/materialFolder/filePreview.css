@@ -1,0 +1,81 @@
+/* 轻量预览窗口（工作区接入）：中性偏暖，紧凑行高，正文保持可读 */
+
+.mf-preview { display: flex; flex-direction: column; gap: 10px; min-height: 320px; }
+.mf-preview-state { display: flex; align-items: flex-start; gap: 10px; padding: 28px 18px; color: #4a4a46; }
+.mf-preview-state b { display: block; margin-bottom: 4px; }
+.mf-preview-state p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.6; }
+.mf-preview-state.is-error { color: #9a3b2f; background: #fdf3f1; border: 1px solid #f0d7d2; border-radius: 8px; }
+.mf-preview-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
+
+.mf-preview-frame { width: 100%; height: min(68vh, 720px); border: 1px solid #e3e0d8; border-radius: 8px; background: #f4f2ec; }
+.mf-preview-image { display: flex; justify-content: center; padding: 8px; background: #f7f5ef; border: 1px solid #e3e0d8; border-radius: 8px; }
+.mf-preview-image img { max-width: 100%; max-height: min(64vh, 680px); object-fit: contain; }
+
+.mf-preview-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+.mf-preview-counter { font-variant-numeric: tabular-nums; color: #3d3d39; font-size: 12.5px; }
+
+.mf-preview-paper, .mf-preview-slide {
+  border: 1px solid #e3e0d8; border-radius: 8px; background: #fffdf8;
+  padding: 18px 22px; max-height: min(62vh, 660px); overflow: auto;
+  font-size: 13px; line-height: 1.75; color: #2f2f2c;
+}
+.mf-preview-paper p, .mf-preview-slide p { margin: 0 0 6px; white-space: pre-wrap; }
+.mf-preview-heading { font-size: 15px; font-weight: 650; margin-top: 4px !important; }
+.mf-preview-blank { height: 8px; }
+.mf-preview-figure { margin: 10px 0 4px; }
+.mf-preview-figure img { max-width: 100%; border: 1px solid #e6e2d8; border-radius: 6px; background: #fff; }
+.mf-preview-figure figcaption { font-size: 11.5px; color: #8a877e; margin-top: 4px; }
+
+.mf-preview-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mf-preview-tab { border: 1px solid #dfdbd1; background: #fff; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: #4a4a46; }
+.mf-preview-tab.active { border-color: #b9b2a2; background: #f4f0e6; color: #26261f; font-weight: 600; }
+
+.mf-preview-grid { border: 1px solid #e3e0d8; border-radius: 8px; overflow: auto; max-height: min(60vh, 640px); background: #fff; }
+.mf-preview-grid table { border-collapse: collapse; font-size: 12px; min-width: 100%; }
+.mf-preview-grid td, .mf-preview-grid th { border: 1px solid #ece9e1; padding: 3px 8px; white-space: pre; max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+.mf-preview-grid tr:first-child td, .mf-preview-grid tr:nth-child(2) td { font-weight: 600; background: #faf8f3; }
+.mf-preview-rownum { color: #a4a096; background: #f7f5ef; font-weight: 400; text-align: right; position: sticky; left: 0; }
+.mf-preview-foot-note { margin-right: auto; font-size: 11.5px; color: #8a877e; line-height: 1.5; }
+
+/* 工作区补修 1：限额截断提示（不是错误，是被截断的范围说明） */
+.mf-preview-limit { display: flex; flex-direction: column; gap: 2px; margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; background: #fdf8f2; border: 1px solid #f0e2cf; color: #8a5a2b; font-size: 11.5px; line-height: 1.5; }
+
+/* DWG：二维轮廓与平移缩放（比例锁定，Y 只翻转一次） */
+.mf-dwg { display: flex; flex-direction: column; gap: 8px; }
+.mf-dwg-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mf-dwg-btn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 7px; border: 1px solid #dfe5e0; background: #fff; color: #374151; font-size: 11.5px; cursor: pointer; }
+.mf-dwg-btn:hover { border-color: #c9d6ce; background: #f7faf8; }
+.mf-dwg-hint { margin-left: 4px; font-size: 11px; color: #8b949e; }
+.mf-dwg-stage { position: relative; height: 460px; border: 1px solid #e3e7e4; border-radius: 10px; background: #fcfbf7; overflow: hidden; }
+.mf-dwg-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.mf-dwg-canvas:active { cursor: grabbing; }
+.mf-dwg-axis { position: absolute; left: 10px; bottom: 8px; display: flex; align-items: baseline; gap: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.86); border: 1px solid #e5e7eb; font-size: 10.5px; color: #6b7280; pointer-events: none; }
+.mf-dwg-axis b { color: #374151; font-weight: 600; }
+.mf-dwg-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #4b5563; }
+.mf-dwg-summary b { color: #111827; font-variant-numeric: tabular-nums; }
+.mf-dwg-layers { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 11px; color: #4b5563; }
+.mf-dwg-layer { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 5px; background: #f5f7f5; }
+.mf-dwg-layer i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.mf-dwg-layer em { font-style: normal; color: #9099a2; }
+.mf-dwg-note { color: #8b949e; }
+
+/* STEP：三维三角网格（正交投影 + 画家算法，可旋转/缩放/恢复视角） */
+.mf-step { display: flex; flex-direction: column; gap: 8px; }
+.mf-step-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mf-step-btn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 7px; border: 1px solid #dfe5e0; background: #fff; color: #374151; font-size: 11.5px; cursor: pointer; }
+.mf-step-btn:hover { border-color: #c9d6ce; background: #f7faf8; }
+.mf-step-mode { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: #eef6f1; border: 1px solid #cfe1d6; color: #35624c; font-size: 10.5px; font-weight: 600; }
+.mf-step-mode.is-overview { background: #fff7e8; border-color: #ead7b3; color: #81551f; }
+.mf-step-hint { margin-left: 4px; font-size: 11px; color: #8b949e; }
+.mf-step-stage { position: relative; height: 460px; border: 1px solid #e3e7e4; border-radius: 10px; background: linear-gradient(180deg, #fcfbf7 0%, #f4f3ee 100%); overflow: hidden; }
+.mf-step-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.mf-step-canvas:active { cursor: grabbing; }
+.mf-step-axis { position: absolute; left: 10px; bottom: 8px; display: flex; align-items: baseline; gap: 8px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.86); border: 1px solid #e5e7eb; font-size: 10.5px; color: #6b7280; pointer-events: none; }
+.mf-step-axis b { color: #374151; font-weight: 600; }
+.mf-step-summary { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #4b5563; }
+.mf-step-summary b { color: #111827; font-variant-numeric: tabular-nums; }
+.mf-step-parts { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 11px; color: #4b5563; }
+.mf-step-part { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 5px; background: #f5f7f5; }
+.mf-step-part i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.mf-step-part em { font-style: normal; color: #9099a2; font-variant-numeric: tabular-nums; }
+.mf-step-note { color: #8b949e; }

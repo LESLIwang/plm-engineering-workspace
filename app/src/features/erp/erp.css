@@ -1,0 +1,149 @@
+/* ERP 组批（ERP-01 第一棒） */
+.erp-page { padding: 20px 24px 40px; box-sizing: border-box; }
+.erp-section { margin-top: 22px; }
+.erp-section h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 6px; }
+.erp-count { font-size: 12px; color: var(--muted, #6b7280); background: var(--surface-2, #f3f4f6); border-radius: 10px; padding: 1px 8px; }
+.erp-sub { color: var(--muted, #6b7280); font-size: 12px; display: block; margin-top: 4px; }
+.erp-warn { color: #b45309; font-size: 12px; }
+.erp-toolbar { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.erp-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.erp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.erp-table th { text-align: left; font-weight: 600; color: var(--muted, #6b7280); padding: 8px 10px; border-bottom: 1px solid var(--line, #e5e7eb); white-space: nowrap; }
+.erp-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-soft, #f1f2f4); vertical-align: top; }
+/* step4/fix3 历史风险表：类型/编码不能折成竖排，原因允许换行 */
+.erp-risk-table { table-layout: fixed; }
+.erp-risk-table td:nth-child(4), .erp-risk-table td:nth-child(5) { white-space: nowrap; }
+.erp-table tr.picked td { background: #f7f8fa; }
+.erp-table strong { display: block; }
+.erp-batches { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+.erp-batch { text-align: left; border: 1px solid var(--line, #e5e7eb); background: #fff; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; }
+.erp-batch.active { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); }
+.erp-batch span { font-size: 12px; color: var(--muted, #6b7280); }
+.erp-badge { font-size: 12px; border-radius: 999px; padding: 2px 9px; margin-left: 6px; }
+.erp-badge.draft { background: #fff7ed; color: #c2410c; }
+.erp-badge.exported { background: #ecfdf5; color: #047857; }
+.erp-select { min-width: 240px; padding: 5px 6px; border: 1px solid var(--line, #d1d5db); border-radius: 6px; font-size: 12px; background: #fff; }
+.erp-actions { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.erp-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.erp-table-wrap .erp-table { min-width: 760px; }
+.erp-actions-note { margin: 12px 0 0; padding: 8px 10px; border-radius: 7px; background: #f7f8fa; color: var(--muted, #5c5a57); font-size: 12px; line-height: 1.55; }
+.erp-next { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #eff6ff; color: #1e3a8a; font-size: 13px; }
+
+.erp-receipt, .erp-org { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line, #e5e7eb); }
+.erp-receipt h3, .erp-org h3 { display: flex; align-items: center; gap: 6px; font-size: 14px; margin: 0 0 6px; }
+.erp-receipt-actions { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.erp-receipt-summary { display: flex; gap: 14px; font-size: 12px; color: var(--muted, #6b7280); margin: 8px 0; flex-wrap: wrap; }
+.erp-receipt-summary .ok { color: #047857; }
+.erp-receipt-summary .bad { color: #b91c1c; }
+.erp-receipt-table td { font-size: 12px; }
+.erp-badge.org_exported { background: #ecfdf5; color: #047857; }
+
+.erp-select-sm { min-width: 96px; }
+
+.erp-mode { display: inline-flex; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; overflow: hidden; margin: 6px 0; }
+.erp-mode button { border: 0; background: #fff; padding: 5px 12px; font-size: 12px; cursor: pointer; color: var(--muted, #6b7280); }
+.erp-mode button.active { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+.erp-mode button + button { border-left: 1px solid var(--line, #e5e7eb); }
+
+.erp-switches { margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; background: #fafafa; }
+.erp-switches h3 { font-size: 13px; margin: 0 0 4px; }
+.erp-switch-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+.erp-switch-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.erp-switch-item > span { display: flex; flex-direction: column; gap: 1px; }
+.erp-switch-item .erp-sub { font-size: 11px; }
+
+.erp-row-warn td { background: #fffaf0; }
+.erp-audit-block { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line, #e5e7eb); }
+.erp-audit-block b { font-size: 12.5px; margin-right: 10px; }
+
+/* 补修1 · ERP 组批并入工作区外壳：与发布与待办同一工具条与卡片层次 */
+.erp-workspace-page { padding: 0; }
+.workspace-shell .erp-workspace-page {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 12px 14px 28px;
+}
+.erp-workspace-page .erp-section {
+  background: #fff;
+  border: 1px solid var(--line, #e2e6e3);
+  border-radius: var(--radius, 12px);
+  padding: 14px;
+  margin-top: 14px;
+  scroll-margin-top: 150px;
+}
+
+/* 当前批次卡：选批后首屏即给出真实状态、唯一主动作和下一步。 */
+.erp-current-panel {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, auto);
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #cad8e9;
+  border-radius: 10px;
+  background: rgba(249, 251, 254, .98);
+  box-shadow: 0 6px 18px rgba(35, 55, 78, .09);
+}
+.erp-current-main { min-width: 0; }
+.erp-current-kicker { display: flex; align-items: center; gap: 9px; color: #526274; font-size: 11px; font-weight: 650; }
+.erp-current-picker select {
+  max-width: min(420px, 50vw);
+  height: 27px;
+  border: 1px solid #cdd9e6;
+  border-radius: 6px;
+  background: #fff;
+  color: #25364a;
+  font-size: 11.5px;
+  padding: 0 7px;
+}
+.erp-current-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.erp-current-title h2 { margin: 0; font-size: 18px; line-height: 1.35; color: #17263a; }
+.erp-current-main > p { margin: 3px 0 0; color: #5e6b78; font-size: 12px; line-height: 1.55; }
+.erp-current-next { display: flex; gap: 7px; margin-top: 6px; color: #1e3a8a; font-size: 12px; line-height: 1.55; }
+.erp-current-next strong { flex: none; }
+.erp-current-actions { display: flex; flex-direction: column; align-items: stretch; gap: 7px; min-width: 0; }
+.erp-current-actions .button { justify-content: center; }
+.erp-current-loading { color: #6b7886; font-size: 12px; text-align: center; }
+
+@media (max-width: 720px) {
+  .workspace-shell .erp-workspace-page { padding: 8px 8px 20px; }
+  .erp-current-panel { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 10px; }
+  .erp-current-picker select { max-width: 72vw; }
+  .erp-current-actions { align-items: stretch; }
+  .erp-current-next { flex-direction: column; gap: 2px; }
+  .erp-workspace-page .erp-section { padding: 10px; }
+  .workspace-shell .erp-workspace-page .erp-section { scroll-margin-top: 230px; }
+  .erp-toolbar, .erp-actions, .erp-receipt-actions { align-items: flex-start; flex-wrap: wrap; }
+}
+
+/* 物管每次办理一个批次。步骤条只标记服务端已完成的环节。 */
+.erp-guided { color: var(--text, #262b2e); }
+.erp-guided .rl-toolbar { align-items: center; }
+.erp-guided .rl-toolbar h2 { margin: 0; font-size: 17px; }
+.erp-guided .erp-guided-nav, .erp-guided .erp-guided-files { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 10px 16px; }
+.erp-guided .erp-guided-nav { background: var(--surface-2, #f7f7f4); }
+.erp-guided-nav label { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; }
+.erp-guided-nav select, .erp-guided-nav button { font: inherit; color: inherit; padding: 5px 8px; background: transparent; border: 0; border-radius: 5px; }
+.erp-guided-nav button[aria-pressed="true"] { background: var(--surface, white); box-shadow: 0 1px 4px #30352b20; }
+.erp-guided-steps { margin: 0; padding: 11px 16px; list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; color: var(--muted, #65706d); font-size: 12px; }
+.erp-guided-steps li { display: flex; align-items: center; gap: 5px; }
+.erp-guided-steps li span { text-align: center; min-width: 19px; line-height: 19px; border-radius: 100%; background: #f2f2ef; font-variant-numeric: tabular-nums; }
+.erp-guided-steps .current { color: #1858a3; font-weight: 650; }
+.erp-guided-steps .current span { color: white; background: #275da1; }
+.erp-guided-steps .done span { color: #326752; }
+.erp-guided-heading,.erp-guided-confirm > div { display:flex; align-items:center; gap:12px; justify-content:space-between; }
+.erp-guided-confirm > div { min-height:42px; padding: 8px 0; box-shadow: inset 0 -1px #dadcd6; }
+.erp-guided-confirm small { display:block; color:var(--muted,#626960); }
+.erp-guided .erp-receipt { margin-top: 8px; border: 0; padding: 0; }
+.erp-guided-files { justify-content: flex-start; }
+.erp-guided .erp-guided-extra { margin: 8px 16px; font-size:12px; }
+.erp-guided-extra summary { color:var(--muted,#626960); cursor:pointer; padding:7px 0; }
+.erp-guided .erp-section { margin-top: 6px; }
+.erp-guided .erp-guided-work,.erp-guided #erp-queue { padding: 10px 16px; }
+

@@ -1,0 +1,468 @@
+{
+  "rulesetId": "material-classify",
+  "version": "2026-11-27.1",
+  "moduleVersion": "material-classify@0.1.4",
+  "contractVersion": "material-create/1.0",
+  "effectiveFrom": "2026-11-27",
+  "source": "Community example policy. Review engineering types, numbering, thresholds and approval roles before deployment.",
+  "engineeringTypes": [
+    {
+      "id": "T01",
+      "code": "X",
+      "digits": 6,
+      "name": "销售套件",
+      "defaultCategory": 5,
+      "allowedCategories": [
+        5,
+        2
+      ]
+    },
+    {
+      "id": "T02",
+      "code": "C",
+      "digits": 4,
+      "name": "产品",
+      "defaultCategory": 5,
+      "allowedCategories": [
+        5
+      ]
+    },
+    {
+      "id": "T03",
+      "code": "Z",
+      "digits": 6,
+      "name": "组件",
+      "defaultCategory": 10,
+      "allowedCategories": [
+        10
+      ]
+    },
+    {
+      "id": "T04",
+      "code": "P",
+      "digits": 7,
+      "name": "机加工件",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T05",
+      "code": "PC",
+      "digits": 6,
+      "name": "定制件",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T06",
+      "code": "B",
+      "digits": 7,
+      "name": "标准件",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T07",
+      "code": "PCA",
+      "digits": 5,
+      "name": "PCBA",
+      "defaultCategory": 10,
+      "allowedCategories": [
+        10
+      ]
+    },
+    {
+      "id": "T08",
+      "code": "PCB",
+      "digits": 5,
+      "name": "PCB",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T09",
+      "code": "EE",
+      "digits": 6,
+      "name": "电子料",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T10",
+      "code": "EL",
+      "digits": 6,
+      "name": "线束",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T11",
+      "code": "H",
+      "digits": 7,
+      "name": "耗材",
+      "defaultCategory": 4,
+      "allowedCategories": [
+        4
+      ]
+    },
+    {
+      "id": "T12",
+      "code": "PK",
+      "digits": 6,
+      "name": "包材",
+      "defaultCategory": 3,
+      "allowedCategories": [
+        3
+      ]
+    },
+    {
+      "id": "T13",
+      "code": "S",
+      "digits": 7,
+      "name": "软件程序",
+      "defaultCategory": 9,
+      "allowedCategories": [
+        9
+      ]
+    },
+    {
+      "id": "T14",
+      "code": "T",
+      "digits": 7,
+      "name": "工具",
+      "defaultCategory": 6,
+      "allowedCategories": [
+        6
+      ]
+    },
+    {
+      "id": "T15",
+      "code": "T",
+      "digits": 7,
+      "name": "工装",
+      "defaultCategory": 7,
+      "allowedCategories": [
+        7
+      ]
+    },
+    {
+      "id": "T16",
+      "code": "T",
+      "digits": 7,
+      "name": "设备",
+      "defaultCategory": 8,
+      "allowedCategories": [
+        8
+      ]
+    },
+    {
+      "id": "T17",
+      "code": "Q",
+      "digits": 7,
+      "name": "其他",
+      "defaultCategory": 2,
+      "allowedCategories": [
+        2
+      ]
+    }
+  ],
+  "categoryPolicy": {
+    "directCreate": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "notDirectlyCreatable": [
+      1
+    ],
+    "maturityInitialByCategory": {
+      "2": "T1",
+      "3": "T1",
+      "4": "T1",
+      "5": "T1",
+      "6": "T1",
+      "7": "T1",
+      "8": "T1",
+      "9": "T1",
+      "10": "T1"
+    }
+  },
+  "supplyRules": {
+    "defaultAllowed": [
+      "外购",
+      "自制",
+      "委外",
+      "自制+委外"
+    ],
+    "byCategory": {
+      "8": {
+        "allowed": [
+          "外购"
+        ]
+      },
+      "10": {
+        "allowed": [
+          "自制",
+          "委外",
+          "自制+委外"
+        ],
+        "convert": {
+          "外购": "委外"
+        }
+      }
+    }
+  },
+  "supplyCapabilities": {
+    "外购": {
+      "selfMade": false,
+      "outsourced": false,
+      "purchasable": true
+    },
+    "自制": {
+      "selfMade": true,
+      "outsourced": false,
+      "purchasable": false
+    },
+    "委外": {
+      "selfMade": false,
+      "outsourced": true,
+      "purchasable": true
+    },
+    "自制+委外": {
+      "selfMade": true,
+      "outsourced": true,
+      "purchasable": true
+    }
+  },
+  "abcRules": {
+    "defaultByCategory": {
+      "4": "C",
+      "5": "A",
+      "6": "C"
+    },
+    "defaultOtherwise": "B",
+    "priceThreshold": "3000"
+  },
+  "numberRules": {
+    "sharedPools": [
+      [
+        "T14",
+        "T15",
+        "T16"
+      ]
+    ],
+    "startAt": 1,
+    "sampleValue": 1
+  },
+  "erpTargets": [
+    {
+      "key": "cat-2",
+      "financialCategory": 2,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL01-SYS",
+      "inventoryClassName": "原材料",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15 / G09"
+      ]
+    },
+    {
+      "key": "cat-3",
+      "financialCategory": 3,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL01-SYS",
+      "inventoryClassName": "原材料",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15 / G09",
+        "供应组合与固定 01 的关系待实施方确认"
+      ]
+    },
+    {
+      "key": "cat-4",
+      "financialCategory": 4,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL01-SYS",
+      "inventoryClassName": "原材料",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15 / G09"
+      ]
+    },
+    {
+      "key": "cat-5",
+      "financialCategory": 5,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL05-SYS",
+      "inventoryClassName": "产成品",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15",
+        "环境实样仅证明组合存在，不证明租户校验通过"
+      ]
+    },
+    {
+      "key": "cat-6",
+      "financialCategory": 6,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL01-SYS",
+      "inventoryClassName": "原材料",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15 / G09"
+      ]
+    },
+    {
+      "key": "cat-7",
+      "financialCategory": 7,
+      "supply": null,
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL04-SYS",
+      "inventoryClassName": "委外半成品",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15",
+        "04 委外半成品无现网实样"
+      ]
+    },
+    {
+      "key": "cat-8",
+      "financialCategory": 8,
+      "supply": null,
+      "materialType": "资产",
+      "inventoryClassCode": "CHJZFL07-SYS",
+      "inventoryClassName": "资产",
+      "businessAttrCode": "2003,1001",
+      "businessAttrName": "资产,物资",
+      "materialAttribute": "外购",
+      "bomAllowed": false,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15",
+        "既有资产仅外购规则"
+      ]
+    },
+    {
+      "key": "cat-9",
+      "financialCategory": 9,
+      "supply": null,
+      "materialType": "服务",
+      "inventoryClassCode": "CHJZFL09-SYS",
+      "inventoryClassName": "服务",
+      "businessAttrCode": "2001",
+      "businessAttrName": "服务",
+      "materialAttribute": null,
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "J01 用户明确答复 2026-11-16"
+      ]
+    },
+    {
+      "key": "cat-10-self",
+      "financialCategory": 10,
+      "supply": "自制",
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL03-SYS",
+      "inventoryClassName": "自制半成品",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": "自制",
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "用户填写表 2026-11-15"
+      ]
+    },
+    {
+      "key": "cat-10-out",
+      "financialCategory": 10,
+      "supply": "委外",
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL04-SYS",
+      "inventoryClassName": "委外半成品",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": "委外",
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "J02 用户明确答复：半成品外购就是委外"
+      ]
+    },
+    {
+      "key": "cat-10-self-out",
+      "financialCategory": 10,
+      "supply": "自制+委外",
+      "materialType": "物资",
+      "inventoryClassCode": "CHJZFL04-SYS",
+      "inventoryClassName": "委外半成品",
+      "businessAttrCode": "1001",
+      "businessAttrName": "物资",
+      "materialAttribute": "自制",
+      "bomAllowed": true,
+      "businessStatus": "confirmed",
+      "tenantStatus": "unverified",
+      "evidence": [
+        "G07 用户明确答复：属性自制、三开关皆是、存货类别 04"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+/* 建料预览页：只作用于本页，不改全局布局与导航 */
+.mcp-page{display:flex;flex-direction:column;gap:14px}
+.mcp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.mcp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcp-span2{grid-column:1/-1}
+.mcp-readonly{min-height:38px;display:flex;align-items:center;padding:0 12px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);background:#fafbfa}
+.mcp-optional{border-top:1px solid var(--line);padding-top:12px}
+.mcp-optional>summary{cursor:pointer;color:var(--muted);font-size:13px;margin-bottom:10px}
+.mcp-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.mcp-notice{border-radius:10px;padding:12px 14px;border:1px solid var(--line);background:#fafbfa;display:flex;flex-direction:column;gap:6px}
+.mcp-notice b{font-size:13px}
+.mcp-notice p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.mcp-notice--warn{border-color:#f0d6b8;background:#fff8ef}
+.mcp-notice--error{border-color:#f2cdc9;background:#fff6f5}
+.mcp-badges{display:flex;gap:8px;flex-wrap:wrap}
+.mcp-errors{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--red);padding-left:10px}
+.mcp-errors p{margin:0;font-size:13px;line-height:1.6}
+.mcp-result{display:flex;flex-direction:column;gap:14px}
+.mcp-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.mcp-kv>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mcp-kv span{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.mcp-kv b{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.mcp-kv em{font-style:normal;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.mcp-subsection{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.mcp-subsection h3{margin:0;font-size:13px;font-weight:650}
+.mcp-table{width:100%;border-collapse:collapse;font-size:12px}
+.mcp-table th,.mcp-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.mcp-table th{color:var(--muted);font-weight:600;background:#fafbfa}
+.mcp-limits{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7}
+@media (max-width:900px){
+  .mcp-grid{grid-template-columns:1fr}
+  .mcp-span2{grid-column:auto}
+  .mcp-kv{grid-template-columns:1fr}
+}

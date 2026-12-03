@@ -1,0 +1,39 @@
+{
+  "name": "plm-engineering-workspace",
+  "version": "0.6.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "archiver": "5.3.2",
+    "better-sqlite3": "12.11.1",
+    "cors": "2.8.6",
+    "exceljs": "4.4.0",
+    "express": "4.22.3",
+    "helmet": "8.3.0",
+    "jszip": "3.10.2",
+    "multer": "2.5.0",
+    "pino": "9.14.0",
+    "pino-http": "10.5.0",
+    "typescript": "5.9.3",
+    "zod": "4.6.7",
+    "lucide-react": "0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  },
+  "devDependencies": {
+    "vite": "7.3.7",
+    "@vitejs/plugin-react": "5.2.0"
+  },
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "vite build",
+    "start": "node --import ./tools/register-typescript-loader.mjs server/colleague-pilot.ts",
+    "example:export": "node tools/example-export.mjs"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "ruleset": "ERP-20261111-v1",
+  "ruleset_version": "1.0.0",
+  "effective_from": "2026-11-11",
+  "source": "Community example rules",
+  "precedence": "Deployment-specific mappings must be reviewed.",
+  "units": {
+    "dict_version": "4.0.0",
+    "codes": [
+      "pcs",
+      "tao",
+      "zu",
+      "m",
+      "kg",
+      "l",
+      "sqm"
+    ],
+    "names": {
+      "pcs": "个",
+      "tao": "套",
+      "zu": "组",
+      "m": "米",
+      "kg": "千克",
+      "l": "升",
+      "sqm": "平方米"
+    },
+    "aliases": {
+      "个": "pcs",
+      "套": "tao",
+      "组": "zu",
+      "米": "m",
+      "公尺": "m",
+      "千克": "kg",
+      "公斤": "kg",
+      "升": "l",
+      "公升": "l",
+      "平方米": "sqm",
+      "平方": "sqm",
+      "m2": "sqm",
+      "m²": "sqm",
+      "㎡": "sqm",
+      "sqm": "sqm"
+    },
+    "legacy_merge": {
+      "条": "pcs",
+      "件": "pcs",
+      "只": "pcs",
+      "台": "pcs",
+      "张": "pcs",
+      "片": "pcs",
+      "根": "pcs",
+      "块": "pcs",
+      "副": "tao",
+      "对": "tao",
+      "批": "zu",
+      "箱": "zu"
+    },
+    "physical": {
+      "mm": "毫米",
+      "cm": "厘米",
+      "dm": "分米",
+      "km": "千米",
+      "um": "微米",
+      "μm": "微米",
+      "nm": "纳米",
+      "g": "克",
+      "mg": "毫克",
+      "t": "吨",
+      "ton": "吨",
+      "ml": "毫升",
+      "m3": "立方米",
+      "m³": "立方米",
+      "立方": "立方米",
+      "小时": "小时",
+      "min": "分钟",
+      "秒": "秒"
+    },
+    "physical_policy": "reject_with_row_number",
+    "no_physical_conversion": true,
+    "previous_code_retired": {
+      "m2": "sqm",
+      "note": "m2 自 2026-11-11 起仅作输入同义词，规范编码一律写 sqm；旧文件中出现的 m2 不批量改写"
+    }
+  },
+  "asset": {
+    "field": "is_fixed_asset",
+    "label": "是否为固定资产",
+    "required_for_new_input": true,
+    "values": [
+      "是",
+      "否"
+    ],
+    "default": "否",
+    "legacy_template_policy": {
+      "when_column_missing": "否",
+      "must_warn": true,
+      "warn_text": "旧模板未填「是否为固定资产」，按非固定资产处理",
+      "confirm_before_export": true
+    },
+    "guess_by_name_or_price_forbidden": true
+  },
+  "attribute_aliases": {
+    "自制": "自制",
+    "自制件": "自制",
+    "外购": "外购",
+    "外购件": "外购",
+    "采购件": "外购",
+    "采购": "外购",
+    "委外": "委外",
+    "委外件": "委外",
+    "外协件": "委外",
+    "委外加工": "委外"
+  },
+  "attributes_defined": [
+    "自制",
+    "外购",
+    "委外"
+  ],
+  "attributes_blocked": {
+    "客供件": "客供件没有对应的属性规则（三类只覆盖自制/外购/委外），需先定它按哪种属性算",
+    "虚拟": "虚拟件本次无 ERP 规则，不自动套外购",
+    "特征件": "特征件本次无 ERP 规则，不自动套外购"
+  },
+  "material_type": {
+    "物资": {
+      "when_asset": false
+    },
+    "资产": {
+      "when_asset": true
+    }
+  },
+  "classification": [
+    {
+      "id": "WZ-WG",
+      "asset": false,
+      "attribute": "外购",
+      "erp_material_type": "物资",
+      "inventory_class_name": "原材料",
+      "inventory_class_code": "CHJZFL01-SYS",
+      "business_attr_names": [
+        "物资"
+      ],
+      "business_attr_codes": [
+        "1001"
+      ]
+    },
+    {
+      "id": "WZ-WW",
+      "asset": false,
+      "attribute": "委外",
+      "erp_material_type": "物资",
+      "inventory_class_name": "委外半成品",
+      "inventory_class_code": "CHJZFL04-SYS",
+      "business_attr_names": [
+        "物资"
+      ],
+      "business_attr_codes": [
+        "1001"
+      ]
+    },
+    {
+      "id": "WZ-ZZ",
+      "asset": false,
+      "attribute": "自制",
+      "erp_material_type": "物资",
+      "inventory_class_name": "自制半成品",
+      "inventory_class_code": "CHJZFL03-SYS",
+      "business_attr_names": [
+        "物资"
+      ],
+      "business_attr_codes": [
+        "1001"
+      ]
+    },
+    {
+      "id": "ZC-WG",
+      "asset": true,
+      "attribute": "外购",
+      "erp_material_type": "资产",
+      "inventory_class_name": "资产",
+      "inventory_class_code": "CHJZFL07-SYS",
+      "business_attr_names": [
+        "资产",
+        "物资"
+      ],
+      "business_attr_codes": [
+        "2003",
+        "1001"
+      ]
+    }
+  ],
+  "asset_attribute_policy": {
+    "forced_attribute": "外购",
+    "on_conflict": "error_with_row_number",
+    "error_text": "该行勾选了「是否为固定资产=是」，物料属性只能按「外购」处理，但表中填的是「{attribute}」。请把该行属性改成「外购」，或把「是否为固定资产」改成「否」。工具不静默改值。",
+    "ui_note": "勾选固定资产后，物料属性显示为「外购」并锁定"
+  },
+  "multi_value": {
+    "separator": ",",
+    "separator_forbidden": [
+      "，",
+      "、",
+      ";",
+      "；"
+    ],
+    "policy": "join_in_declared_order",
+    "never_numeric": true
+  },
+  "capability_switches": {
+    "自制": {
+      "vmi": "否",
+      "consign": "否",
+      "outsource": "否",
+      "inspect": "否",
+      "bom": "是",
+      "self_made": "是",
+      "purchase": "否",
+      "sale": "是",
+      "inventory": "是",
+      "plan": "是"
+    },
+    "外购": {
+      "vmi": "否",
+      "consign": "否",
+      "outsource": "否",
+      "inspect": "否",
+      "bom": "是",
+      "self_made": "否",
+      "purchase": "是",
+      "sale": "是",
+      "inventory": "是",
+      "plan": "是"
+    },
+    "委外": {
+      "vmi": "否",
+      "consign": "否",
+      "outsource": "是",
+      "inspect": "否",
+      "bom": "是",
+      "self_made": "否",
+      "purchase": "是",
+      "sale": "是",
+      "inventory": "是",
+      "plan": "是"
+    }
+  },
+  "switch_labels": {
+    "vmi": "可VMI",
+    "consign": "可委托代销",
+    "outsource": "可委外",
+    "inspect": "可质检",
+    "bom": "可BOM",
+    "self_made": "可自制",
+    "purchase": "可采购",
+    "sale": "可销售",
+    "inventory": "可库存",
+    "plan": "可计划"
+  },
+  "asset_switch_source": "外购",
+  "org_assignment": {
+    "erp_auto_assigns_org": true,
+    "tool_requires_manual_org": false,
+    "not_equal_to_auto_code_return": true,
+    "second_table_still_required": true
+  },
+  "traceability": {
+    "record_in_batch": [
+      "ruleset",
+      "ruleset_version",
+      "units_dict_version",
+      "template_version",
+      "asset_flag_input",
+      "normalized_attribute",
+      "derived_material_type",
+      "derived_inventory_class_code",
+      "derived_business_attr_codes",
+      "errors_summary"
+    ]
+  }
+}

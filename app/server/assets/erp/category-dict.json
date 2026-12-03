@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "source_file": "community-example",
+    "source_sheet": "example",
+    "source_sha256": "",
+    "generated_by": "example",
+    "generated_at": "",
+    "row_count": 20,
+    "leaf_count": 10
+  },
+  "nodes": [
+    {
+      "code": "1",
+      "name": "演示类别1",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别1",
+      "leaf": false
+    },
+    {
+      "code": "1-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "1",
+      "path": "演示类别1/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "2",
+      "name": "演示类别2",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别2",
+      "leaf": false
+    },
+    {
+      "code": "2-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "2",
+      "path": "演示类别2/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "3",
+      "name": "演示类别3",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别3",
+      "leaf": false
+    },
+    {
+      "code": "3-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "3",
+      "path": "演示类别3/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "4",
+      "name": "演示类别4",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别4",
+      "leaf": false
+    },
+    {
+      "code": "4-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "4",
+      "path": "演示类别4/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "5",
+      "name": "演示类别5",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别5",
+      "leaf": false
+    },
+    {
+      "code": "5-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "5",
+      "path": "演示类别5/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "6",
+      "name": "演示类别6",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别6",
+      "leaf": false
+    },
+    {
+      "code": "6-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "6",
+      "path": "演示类别6/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "7",
+      "name": "演示类别7",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别7",
+      "leaf": false
+    },
+    {
+      "code": "7-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "7",
+      "path": "演示类别7/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "8",
+      "name": "演示类别8",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别8",
+      "leaf": false
+    },
+    {
+      "code": "8-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "8",
+      "path": "演示类别8/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "9",
+      "name": "演示类别9",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别9",
+      "leaf": false
+    },
+    {
+      "code": "9-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "9",
+      "path": "演示类别9/示例末级",
+      "leaf": true
+    },
+    {
+      "code": "10",
+      "name": "演示类别10",
+      "level": 1,
+      "parent": "",
+      "path": "演示类别10",
+      "leaf": false
+    },
+    {
+      "code": "10-DEMO",
+      "name": "示例末级",
+      "level": 2,
+      "parent": "10",
+      "path": "演示类别10/示例末级",
+      "leaf": true
+    }
+  ]
+}

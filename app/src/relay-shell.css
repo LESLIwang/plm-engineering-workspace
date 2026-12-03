@@ -1,0 +1,288 @@
+/* Relay S2: approved engineering workspace shell. Legacy page interiors retain their layout. */
+.workspace-shell {
+  --accent: #1b55aa;
+  --accent-hover: #154785;
+  --accent-soft: #e7eef7;
+  --ink: #262523;
+  --muted: #5c5a57;
+  --line: #e9e6e1;
+  --line-strong: #d4cfc7;
+  --surface: #fdfcfb;
+  --sidebar: #fcfbfa;
+  --radius: 7px;
+  --relay-left: clamp(200px, 15vw, 216px);
+  --relay-right: clamp(280px, 22vw, 318px);
+  display: block;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+}
+.workspace-shell > .workspace { height: 100%; min-height: 0; }
+.workspace-shell .topbar {
+  position: relative;
+  flex: 0 0 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  gap: 12px;
+  background: #faf9f7;
+  backdrop-filter: none;
+}
+.workspace-shell .topbar-left { gap: 8px; min-width: 0; }
+.workspace-brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 16px; }
+.workspace-brand > svg { color: var(--accent); }
+.workspace-view-actions { display: flex; gap: 3px; border-left: 1px solid var(--line); padding-left: 10px; }
+.workspace-view-actions button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.workspace-shell .topbar-actions { margin-left: auto; gap: 10px; }
+.workspace-shell .mobile-menu, .workspace-shell .mobile-close { display: inline-grid; }
+.workspace-shell .sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  height: 100dvh;
+  transform: translateX(-100%);
+  visibility: hidden;
+  z-index: 80;
+  box-shadow: 10px 0 28px #26252324;
+}
+.workspace-shell .sidebar.mobile-open { transform: none; visibility: visible; }
+.workspace-shell .mobile-scrim { position: fixed; inset: 0; z-index: 79; background: #26252340; border: 0; }
+.workspace-shell .sidebar .brand { height: 64px; }
+.workspace-shell .sidebar .brand-mark { border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+.workspace-shell .sidebar .collapse-button { display: none; }
+.workspace-shell .navigation { padding-block: 10px; }
+.workspace-shell .nav-group + .nav-group { margin-top: 14px; }
+.workspace-shell .nav-item { height: 34px; border-radius: 7px; }
+.workspace-shell .main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.workspace-shell .tab-bar {
+  flex: 0 0 38px;
+  height: 38px;
+  align-items: flex-end;
+  padding: 3px 12px 0;
+  gap: 3px;
+  background: #faf9f7;
+  scrollbar-width: thin;
+}
+.workspace-shell .tab { flex: none; height: 32px; border-radius: 8px 8px 0 0; }
+.workspace-shell .tab.active { background: var(--surface); box-shadow: inset 0 2px var(--accent); }
+.workspace-shell .tab-title { height: 32px; padding: 5px 11px; font-size: 13px; }
+.workspace-shell .tab-close { min-width: 26px; min-height: 26px; }
+.workspace-shell .tab-host { flex: 1; min-height: 0; overflow: hidden; }
+/* 自带定高栏目的工作页在栏内滚；普通页签内容长于视口时由页签本身承接。 */
+.workspace-shell .tab-pane { height: 100%; min-height: 0; overflow: auto; animation: none; }
+.workspace-shell .workspace-footer {
+  flex: 0 0 26px;
+  height: 26px;
+  padding: 2px 12px;
+  align-items: center;
+  flex-direction: row;
+  background: #faf9f7;
+  color: var(--muted);
+}
+.workspace-shell .relay-workspace-page { height: 100%; min-height: 0; overflow: hidden; }
+.workspace-shell .wb-home {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--relay-left) minmax(0, 1fr) var(--relay-right);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 5px;
+  align-items: stretch;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  background: var(--line);
+}
+.workspace-shell .wb-home-tree, .workspace-shell .wb-home-detail {
+  position: relative;
+  inset: auto;
+  grid-column: auto;
+  height: 100%;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--sidebar);
+  overflow: hidden;
+}
+.workspace-shell .wb-home-main {
+  gap: 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface);
+  overflow: hidden;
+}
+.workspace-shell .page-header { flex: none; padding: 9px 12px; margin: 0; gap: 8px; align-items: center; }
+.workspace-shell .page-header h1 { font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+.workspace-shell .page-header .eyebrow, .workspace-shell .page-header p { display: none; }
+.workspace-shell .page-actions { gap: 5px; }
+.workspace-shell .button { border-radius: 7px; }
+.workspace-shell .button-md { height: 32px; padding: 0 10px; }
+.workspace-shell .button-sm { height: 30px; padding: 0 8px; }
+.workspace-shell .wb-pane-head { min-height: 44px; padding: 9px 12px; background: #faf9f7; }
+.workspace-shell .wb-home-crumbs { padding: 4px 12px 7px; gap: 3px; border-bottom: 1px solid var(--line); }
+.workspace-shell .wb-home-toolbar { flex: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 6px 10px; gap: 5px; background: #faf9f7; }
+.workspace-shell .wb-home-toolbar .filter-select { height: 30px; width: 110px; }
+.workspace-shell .wb-home-toolbar .wb-home-count { white-space: normal; }
+.workspace-shell .wb-folder-tree { flex: 1; min-height: 0; padding: 5px; gap: 0; }
+.workspace-shell .wb-folder-row { min-height: 34px; border-radius: 4px; color: var(--ink); }
+.workspace-shell .wb-folder-row[aria-selected='true'] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 2px 0 var(--accent); font-weight: 600; }
+.workspace-shell .wb-folder-row:hover { background: #f4f1ec; }
+.workspace-shell .wb-folder-row[aria-selected='true']:hover { background: var(--accent-soft); }
+.workspace-shell .wb-tree-toggle { flex: none; min-width: 20px; min-height: 24px; }
+.workspace-shell .wb-home-table-wrap { flex: 1; min-height: 0; overflow: auto; border: 0; border-radius: 0; background: var(--surface); }
+.workspace-shell .wb-home-table { width: 100%; table-layout: fixed; }
+.workspace-shell .wb-home-table th { position: sticky; top: 0; z-index: 1; height: 34px; padding: 3px 8px; background: #f7f5f2; color: #4b4945; }
+.workspace-shell .wb-home-table td { height: 34px; padding: 3px 8px; vertical-align: middle; border-color: var(--line); color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+.workspace-shell .wb-home-table th:first-child { width: 42%; }
+/* 编号 / 版本列：给足固定宽度，让 DOC-000123 一类短编号连短版本完整显示；
+   更长的编号仍按省略号收尾，完整值由单元格 aria-label / title 与右栏属性提供。 */
+.workspace-shell .wb-home-table th:nth-child(2),
+.workspace-shell .wb-home-table td:nth-child(2) { width: 136px; }
+.workspace-shell .wb-home-table td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.workspace-shell .wb-home-table td:nth-child(2) .cell-sub { margin-left: 6px; color: var(--muted); }
+.workspace-shell .wb-home-table tr[aria-selected='true'] td { background: var(--accent-soft); }
+.workspace-shell .wb-home-table tr[aria-selected='true'] td:first-child { box-shadow: inset 3px 0 var(--accent); }
+.workspace-shell .wb-home-file { flex: 1; min-width: 0; gap: 0; }
+.workspace-shell .wb-home-file strong { max-width: none; font-weight: 500; }
+.workspace-shell .wb-home-file > span { display: none; }
+.workspace-shell .wb-home-table .cell-sub { display: inline; margin-left: 5px; }
+.workspace-shell .wb-engineering-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.workspace-shell .wb-engineering-name > svg { flex: none; }
+.workspace-shell .wb-tree-table-toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 22px; height: 26px; border: 0; border-radius: 5px; padding: 0; color: var(--muted); background: transparent; }
+.workspace-shell .wb-tree-table-toggle:hover { background: var(--accent-soft); color: var(--accent); }
+.workspace-shell .wb-home-detail-body { padding: 12px; }
+.workspace-shell .wb-inspector-title { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.workspace-shell .wb-detail-list { gap: 7px 10px; }
+.workspace-shell .wb-inspector-actions { gap: 5px; flex-wrap: wrap; }
+/* 右栏可读性：键名与分节标签统一用已核过的 muted（#5c5a57，对 #fcfbfa 约 6.5:1），
+   不再沿用旧灰色 #8a938f（约 3.1:1）。值本身保持更深的墨色，维持层次。不改主题方向。 */
+.workspace-shell .wb-detail-list dt { color: var(--muted); }
+.workspace-shell .wb-pane-head h2 { color: var(--muted); }
+.workspace-shell .wb-home-detail-empty { color: var(--muted); }
+.workspace-shell .wb-detail-list dd { color: #33322f; }
+.workspace-shell .wb-object-tabs { flex: none; gap: 3px; padding: 3px 8px 0; background: #faf9f7; border-bottom: 1px solid var(--line); }
+.workspace-shell .wb-object-tab { border-radius: 7px 7px 0 0; max-width: 280px; }
+.workspace-shell .wb-object-tab[aria-selected='true'] { background: var(--surface); border-color: var(--line); box-shadow: inset 0 2px var(--accent); }
+.workspace-shell .wb-object-tab-pos { display: none; }
+.workspace-shell .wb-clip-note { flex: none; padding: 6px 10px; background: #f1f5fa; border: 0; border-bottom: 1px solid #dce5f0; border-radius: 0; color: #365572; }
+.workspace-shell .wb-clip-note .link-button { color: var(--accent); }
+.workspace-shell .wb-list-more { padding: 6px 8px; }
+/* 多选计数：工具栏显式给出"已选 N 项"，附带清除，避免用户被多选困住 */
+.workspace-shell .wb-selection-count {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 4px 0 9px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.workspace-shell .wb-selection-count .link-button { color: var(--accent); font-weight: 500; }
+/* 右键菜单：条目多时可滚动；禁用原因按正文可读性给足字号与对比度 */
+.workspace-shell .wb-ctx-menu { max-height: calc(100vh - 16px); overflow: auto; }
+.workspace-shell .wb-ctx-item:disabled { color: #6f6b66; }
+.workspace-shell .wb-ctx-item em { font-size: 12px; color: var(--muted); max-width: 168px; white-space: normal; line-height: 1.35; }
+.workspace-shell .wb-ctx-empty { font-size: 12px; color: var(--muted); }
+.workspace-shell .notice { border-radius: 7px; }
+.workspace-shell .wb-kind-chip { font-size: 12px; padding: 1px 5px; }
+.workspace-shell :is(.button-sm, .button-md, .connection, .workspace-footer, .brand-copy span, .nav-section-label,
+ .control-note strong, .control-note span, .sidebar-search kbd, .attic-trigger em, .wb-home-count, .wb-folder-count,
+ .wb-pane-head h2, .wb-home-crumbs, .wb-home-crumbs button, .wb-home-table th, .wb-home-table td,
+ .wb-home-file strong, .wb-home-file span, .cell-sub, .mono, .badge, .wb-detail-list, .wb-inspector-subtitle,
+ .wb-home-detail-empty, .wb-object-tab-main, .wb-object-tab-pos, .wb-clip-note, .wb-chip, .wb-tree-retry,
+ .field-hint, .field-error, .notice, .wb-ctx-item em, .wb-ctx-empty, .wb-state p, .wb-tree-diagnostics strong,
+ .wb-tree-diagnostics p, .attic-why, .attic-from, .modal-header p, .upload-help, .link-button,
+ .empty-state p, .state-card p) { font-size: 12px; }
+.workspace-shell :is(button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.workspace-shell .input:focus, .workspace-shell .search-input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px #1b55aa18; }
+.workspace-shell.workspace-left-hidden .wb-home { grid-template-columns: minmax(0, 1fr) var(--relay-right); }
+.workspace-shell.workspace-right-hidden .wb-home { grid-template-columns: var(--relay-left) minmax(0, 1fr); }
+.workspace-shell.workspace-left-hidden.workspace-right-hidden .wb-home { grid-template-columns: minmax(0, 1fr); }
+.workspace-shell.workspace-left-hidden .wb-home-tree, .workspace-shell.workspace-right-hidden .wb-home-detail { display: none; }
+@media (max-width: 1100px) {
+  .workspace-shell .wb-home, .workspace-shell.workspace-right-hidden .wb-home { grid-template-columns: var(--relay-left) minmax(0, 1fr); }
+  .workspace-shell.workspace-left-hidden .wb-home { grid-template-columns: minmax(0, 1fr); }
+  .workspace-shell .wb-home-detail { position: absolute; inset: 0 0 0 auto; width: min(318px, 85vw); z-index: 12; border-left: 1px solid var(--line); box-shadow: -8px 0 24px #26252324; }
+  .workspace-shell .connection { display: none; }
+}
+@media (max-width: 640px) {
+  .workspace-shell .topbar { gap: 5px; padding: 0 6px; }
+  .workspace-shell .workspace-brand { font-size: 14px; }
+  .workspace-shell .workspace-brand > svg, .workspace-shell .user-chip, .workspace-shell .topbar-actions > .button { display: none; }
+  .workspace-shell .workspace-view-actions { gap: 0; border: 0; padding: 0; }
+  .workspace-shell .workspace-view-actions .button { padding: 0 5px; gap: 3px; }
+  .workspace-shell .topbar-actions { gap: 2px; }
+  .workspace-shell .wb-home, .workspace-shell.workspace-right-hidden .wb-home { grid-template-columns: minmax(0, 1fr); }
+  .workspace-shell .wb-home-tree { position: absolute; inset: 0 auto 0 0; width: 216px; z-index: 13; border-right: 1px solid var(--line); box-shadow: 8px 0 24px #26252324; }
+  .workspace-shell .page-header { flex-direction: row; padding: 8px; flex-wrap: wrap; }
+  .workspace-shell .page-actions { width: auto; }
+  .workspace-shell .workspace-footer span:last-child { display: none; }
+}
+
+/* 提示条：全局组件，不随工作区作用域。最多 3 条可见，其余排队；
+   高度受限避免遮挡右下主操作区；重复计数与排队提示都在条内/条下表达。 */
+.toast-region { max-height: calc(100vh - 112px); overflow: hidden; }
+.toast { align-items: flex-start; }
+/* 旧 styles.css 有 .toast span{flex:1}，会把计数徽标一起拉伸；这里用更高优先级定死。 */
+.toast .toast-message { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; }
+.toast .toast-message > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.toast .toast-count { flex: none; align-self: center; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: #ffffff2e; }
+.toast.toast-error .toast-count { background: #ffffff3d; }
+.toast-close { flex: none; border: 0; background: transparent; color: inherit; opacity: .72; padding: 2px; display: grid; place-items: center; cursor: pointer; }
+.toast-close:hover { opacity: 1; }
+.toast-more { pointer-events: none; align-self: flex-end; font-size: 11px; color: #5c5a57; background: #fdfcfbdd; border: 1px solid #d4cfc7; border-radius: 999px; padding: 3px 10px; }
+
+/* 目录授权弹窗（Slice 1A）：复用既有卡片/按钮/输入样式，只补排版 */
+.workspace-shell .wb-grant { display: flex; flex-direction: column; gap: 10px; }
+.workspace-shell .wb-grant .notice { flex-wrap: wrap; align-items: center; }
+.workspace-shell .wb-grant-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.workspace-shell .wb-grant-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.workspace-shell .wb-grant-table th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); background: #f7f5f2; }
+.workspace-shell .wb-grant-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.workspace-shell .wb-grant-actions { text-align: right; white-space: nowrap; }
+.workspace-shell .wb-grant-editor { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #faf9f7; }
+.workspace-shell .wb-grant-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.workspace-shell .wb-grant-group { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.workspace-shell .wb-grant-group legend { padding: 0; margin-bottom: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.workspace-shell .wb-grant-perm { display: flex; flex-direction: column; gap: 1px; }
+.workspace-shell .wb-grant-perm .field-hint, .workspace-shell .wb-grant-inherit .field-hint { margin-left: 24px; }
+.workspace-shell .wb-grant-inherit { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.workspace-shell .wb-grant-editor-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.workspace-shell .wb-grant-add { padding-top: 8px; border-top: 1px solid var(--line); }
+.workspace-shell .wb-grant-empty { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 14px; font-size: 12px; color: var(--muted); }
+
+/* 授权弹窗：列表区限高可滚，保证底部按钮与内容都够得着（1329x690 等矮窗口） */
+.workspace-shell .wb-grant-table-wrap { max-height: 38vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.workspace-shell .wb-grant-search { display: flex; align-items: center; gap: 6px; }
+.workspace-shell .wb-grant-search > svg { flex: none; color: var(--muted); }
+.workspace-shell .wb-grant-candidates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; max-height: 22vh; overflow: auto; }
+.workspace-shell .wb-grant-candidate { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: left; }
+.workspace-shell .wb-grant-candidate:hover { background: var(--accent-soft); border-color: var(--accent); }
+.workspace-shell .wb-grant-unknown { color: #8a4b1f; }
+
+/* 弹窗本身：内容区必须能滚，页头页脚固定，避免矮窗口下按钮被挤出视口 */
+.modal { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+.modal > .modal-header, .modal > .modal-footer { flex: none; }
+.modal > .modal-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.modal > .modal-body, .mdw-body { overscroll-behavior: contain; }
+
+/* 右栏：内容区独立滚动，标题条不参与伸缩（矮窗口下"目录授权"入口不被裁掉） */
+.workspace-shell .wb-home-detail { display: flex; flex-direction: column; min-height: 0; }
+.workspace-shell .wb-home-detail > .wb-pane-head { flex: none; }
+.workspace-shell .wb-home-detail-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+/* 授权弹窗的固定操作区：保存/取消与 409 提示常驻页脚，不随内容滚走 */
+.workspace-shell .wb-grant-footer { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.workspace-shell .wb-grant-footer .notice { align-items: center; }
+.workspace-shell .wb-grant-footer .notice > span { flex: 1; }
+.workspace-shell .wb-grant-footer-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.workspace-shell .wb-grant-footer-actions .button { flex: none; }
+.workspace-shell .wb-grant-footer-hint { margin-right: auto; font-size: 11px; line-height: 1.5; }

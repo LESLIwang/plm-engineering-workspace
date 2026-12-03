@@ -1,0 +1,228 @@
+/* 新物料库（B3D）。全部选择器以 ml2- 开头；三栏骨架沿用 workspaces.css 的 wb- 类。 */
+
+.ml2-page { display: flex; flex-direction: column; gap: 14px; }
+.ml2-workspace { margin-top: 0; }
+
+/* 隔离试用：持续可见的横幅，不依赖某个弹窗或一次性提示 */
+.ml2-trial-banner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 11px 14px; border-radius: 10px; font-size: 12px; line-height: 1.6;
+  background: #fff7ef; border: 1px solid #f0dfcd; color: #8d5c34;
+}
+.ml2-trial-banner b { color: #a75527; }
+.ml2-trial-banner b + span { color: #7a5a3c; }
+.ml2-trial-meta { margin-left: auto; font-size: 11px; color: #a98a6d; }
+
+.ml2-pending-banner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 11px 14px; border-radius: 10px; font-size: 12px; line-height: 1.6;
+  background: #fdf3f2; border: 1px solid #efd3cf; color: #984b44;
+}
+.ml2-pending-banner b { color: #8f3f38; }
+
+/* 左栏分类树 */
+.ml2-tree { padding: 6px; }
+.ml2-tree-branch,
+.ml2-tree-line { min-width: 0; }
+.ml2-tree-line { display: flex; align-items: center; gap: 2px; }
+.ml2-tree-line > .ml2-tree-node { flex: 1 1 auto; width: auto; min-width: 0; }
+.ml2-tree-node {
+  width: 100%; display: flex; align-items: center; gap: 7px;
+  border: 0; background: transparent; color: #4b5752;
+  padding: 6px 8px; border-radius: 7px; text-align: left; font-size: 12px; line-height: 1.4;
+}
+.ml2-tree-node:hover { background: #f1f3f0; }
+.ml2-tree-node.active { background: #fff3ec; color: #a75527; font-weight: 600; }
+.ml2-tree-caret,
+.ml2-tree-icon { display: block; flex: 0 0 14px; width: 14px; height: 14px; }
+.ml2-tree-caret { color: #98a09c; transition: transform .12s; }
+.ml2-tree-caret.open { transform: rotate(90deg); }
+.ml2-tree-icon { color: #8a938f; }
+.ml2-tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ml2-tree-count { flex: 0 0 auto; white-space: nowrap; font-size: 10px; color: #98a09c; font-variant-numeric: tabular-nums; }
+.ml2-count { font-size: 10px; }
+.ml2-empty-hint { padding: 10px 8px; font-size: 11.5px; line-height: 1.6; }
+
+.ml2-list-card { padding: 14px; }
+.ml2-table tr.ml2-row-active td { background: #fff7f1; }
+.ml2-cell-muted { color: #7c8681; font-size: 11px; }
+.ml2-empty { min-height: 180px; }
+.ml2-error { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: #fdf3f2; border: 1px solid #efd3cf; border-radius: 9px; color: #984b44; font-size: 12px; line-height: 1.6; }
+.ml2-error p { display: flex; align-items: flex-start; gap: 6px; }
+.ml2-error-text { color: var(--red); font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px; line-height: 1.5; }
+.ml2-hint { font-size: 11px; color: #8a938f; line-height: 1.6; }
+.ml2-note { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; font-size: 11px; color: #7c8681; line-height: 1.6; }
+.ml2-note svg { flex: none; margin-top: 2px; }
+.ml2-blocked { padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+
+/* 表单与确认区 */
+.ml2-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin-top: 4px; }
+.ml2-span2 { grid-column: span 2; }
+.ml2-readonly { min-height: 38px; display: flex; align-items: center; padding: 0 11px; border: 1px dashed var(--line-strong); border-radius: 8px; background: #fafbf9; color: #6f7974; font-size: 12px; }
+.ml2-optional { margin-top: 16px; padding: 10px 12px; background: #fafbf9; border: 1px solid var(--line); border-radius: 9px; }
+.ml2-optional summary { font-size: 12px; color: #5c6862; cursor: pointer; }
+.ml2-optional .ml2-form-grid { margin-top: 14px; }
+
+.ml2-confirm { margin-top: 16px; padding: 14px; border: 1px solid #d9e6de; background: #f7fbf8; border-radius: 10px; }
+.ml2-confirm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12px; }
+.ml2-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.ml2-errors { margin: 6px 0 10px; padding-left: 18px; color: var(--red); font-size: 12px; line-height: 1.7; }
+.ml2-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; }
+.ml2-kv > div { min-width: 0; }
+.ml2-kv dt { font-size: 10px; color: #8a938f; margin-bottom: 3px; }
+.ml2-kv dd { margin: 0; font-size: 12px; color: #34403b; line-height: 1.5; word-break: break-word; }
+.ml2-strong { font-size: 15px !important; font-weight: 650; color: #1f2b26 !important; }
+.ml2-wrap { word-break: break-all; }
+.ml2-block-note { margin: 10px 0; padding: 11px 13px; border-radius: 9px; background: #fff7ef; border: 1px solid #f0dfcd; color: #8d5c34; font-size: 12px; line-height: 1.65; }
+.ml2-block-note ul { margin: 6px 0 0; padding-left: 18px; }
+
+.ml2-created { padding: 4px 0; }
+.ml2-created-head { display: flex; align-items: center; gap: 8px; color: var(--green); margin-bottom: 14px; font-size: 14px; }
+.ml2-created-head b { color: #1f2b26; }
+
+.ml2-recover-note { display: flex; flex-direction: column; gap: 3px; margin-bottom: 12px; padding: 10px 12px; border-radius: 9px; background: #fdf3f2; border: 1px solid #efd3cf; color: #8f4b44; font-size: 12px; line-height: 1.6; }
+.ml2-recover-note b { color: #8a3f38; }
+.ml2-recover-note--changed { background: #fff7ef; border-color: #f0dfcd; color: #8d5c34; }
+.ml2-recover-note--changed b { color: #a75527; }
+.ml2-unknown { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: #fff; border: 1px dashed #d9b9ad; font-size: 11.5px; line-height: 1.65; color: #7a5145; }
+.ml2-unknown b { display: block; margin-bottom: 3px; color: #8f3f38; }
+
+/* 批量 */
+.ml2-paste { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.7; white-space: pre; }
+.ml2-batch-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ml2-batch-summary { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 14px 0 8px; font-size: 11.5px; color: #5c6862; }
+.ml2-batch-table { max-height: 300px; overflow: auto; }
+.ml2-table tr.ml2-row-invalid td, .ml2-batch-table tr.ml2-row-invalid td { background: #fdf5f4; }
+
+/* 需要补选：ERP 分类编码 / 客供件这类"本库没有唯一对应值"的行 */
+.ml2-pick-panel { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid #e4d9c3; border-radius: 9px; background: #fffdf7; display: flex; flex-direction: column; gap: 10px; }
+.ml2-pick-head { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; color: #6d5a34; }
+.ml2-pick-head b { font-size: 12px; color: #5a4a22; }
+.ml2-pick-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: #5c5240; }
+.ml2-pick-label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ml2-pick-tag { font-style: normal; color: #8a6a2f; background: #fbf1da; border-radius: 4px; padding: 1px 6px; }
+.ml2-pick-row select { min-width: 240px; max-width: 420px; padding: 5px 8px; border: 1px solid #d9c9a8; border-radius: 6px; background: #fff; font-size: 11.5px; color: #2f3a33; }
+.ml2-cell-select { display: block; margin-top: 4px; max-width: 220px; padding: 3px 6px; border: 1px solid #d9c9a8; border-radius: 5px; background: #fff; font-size: 11px; color: #2f3a33; }
+.ml2-cell-raw { display: block; margin-top: 2px; font-size: 10.5px; color: #9aa39d; }
+
+/* 详情 */
+.ml2-detail { display: flex; flex-direction: column; gap: 14px; }
+.ml2-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ml2-detail-title { font-size: 14px; font-weight: 650; color: #1f2b26; line-height: 1.4; word-break: break-word; }
+.ml2-detail-sub { margin-top: 4px; color: #7c8681; }
+.ml2-detail-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ml2-rename { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #fafbf9; }
+.ml2-rename-actions { display: flex; gap: 6px; }
+
+@media (max-width: 1100px) {
+  .ml2-workspace { grid-template-columns: 1fr !important; }
+  .ml2-kv { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ml2-form-grid { grid-template-columns: 1fr; }
+  .ml2-span2 { grid-column: span 1; }
+}
+
+/* 恢复模式：整块业务内容锁定（fieldset 自带 disabled 语义，去掉默认边框） */
+.ml2-form-lock { border: 0; margin: 0; padding: 0; min-width: 0; }
+.ml2-form-lock:disabled .input,
+.ml2-form-lock:disabled .select,
+.ml2-form-lock:disabled textarea { background: #f4f5f2; color: #7f8883; border-color: #e2e6e1; cursor: not-allowed; }
+.ml2-form-lock:disabled .field-label { color: #98a19c; }
+.ml2-recover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+
+/* 左树搜索（UX-S1） */
+.ml2-tree-search { padding: 0 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.ml2-tree-search .search-input { height: 32px; }
+.ml2-tree-search-hint { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #8a938f; }
+.ml2-tree-search-hint .link-button { font-size: 11px; }
+
+/* 右键菜单（UX-C1）：与工具栏/快捷键共用同一选择集 */
+.ml2-context-menu { position: fixed; z-index: 60; min-width: 190px; padding: 6px; border-radius: 9px;
+  background: #fff; border: 1px solid #e2e6e1; box-shadow: 0 8px 24px rgba(30, 45, 37, .12); display: flex; flex-direction: column; }
+.ml2-context-menu button { text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 6px; font-size: 12px; color: #3d4945; }
+.ml2-context-menu button:hover { background: #f2f5f1; }
+.ml2-context-hint { padding: 6px 10px 2px; font-size: 10.5px; color: #9aa39e; }
+
+/* ── UI-UNIFY-FIX1：物料库主列表复用工作区外壳 ───────────────── */
+.wb-home.ml2-home { margin-top: 0; }
+.ml2-home .wb-home-tree .wb-folder-tree { padding: 4px 2px 8px; }
+.ml2-home .wb-home-main { gap: 10px; }
+.ml2-home .wb-home-detail { max-height: calc(100vh - 150px); }
+.ml2-home .wb-home-table tr.wb-home-doc { cursor: pointer; }
+.ml2-sub-code { font-size: 10.5px; color: #6f7b75; margin-left: 8px; font-variant-numeric: tabular-nums; }
+.ml2-view-switch { display: inline-flex; border: 1px solid #dbe1dc; border-radius: 8px; overflow: hidden; }
+.ml2-view-switch button { border: 0; background: #fff; color: #5c6862; font-size: 11px; padding: 5px 10px; }
+.ml2-view-switch button[aria-selected='true'] { background: #eef4ec; color: #26322e; font-weight: 620; }
+.ml2-view-switch button + button { border-left: 1px solid #e2e6e3; }
+.ml2-legacy-note { display: flex; gap: 8px; align-items: flex-start; padding: 9px 11px; border: 1px solid #dfe6ea;
+  background: #f5f9fb; border-radius: 9px; font-size: 11px; color: #4b5b63; }
+.ml2-legacy-note b { color: #2f4048; }
+.ml2-publish-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px;
+  padding-top: 10px; border-top: 1px dashed #e2e6e3; }
+.ml2-publish-entry .muted { font-size: 10px; }
+.ml2-loading-hint { display: block; padding: 4px 2px; font-size: 10.5px; }
+.ml2-home .ml2-tree-node { width: 100%; text-align: left; }
+.ml2-home .wb-tree-search { padding: 6px 8px 4px; }
+/* 发布契约弹窗 */
+.pc-body { display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+.pc-head { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; background: #f6f8f5; border-radius: 9px; }
+.pc-head b { font-size: 12.5px; color: #26322e; }
+.pc-head p { margin: 2px 0 0; font-size: 11px; color: #7b8580; }
+.pc-lead { margin: 0; color: #3d4945; line-height: 1.65; }
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pc-item { border: 1px solid #e2e6e3; border-radius: 9px; padding: 8px 10px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
+.pc-item b { font-size: 11.5px; color: #33403b; }
+.pc-item span { font-size: 10.5px; color: #7b8580; line-height: 1.5; }
+.pc-status { display: flex; gap: 8px; align-items: flex-start; padding: 9px 11px; border: 1px solid #e8d9c8; background: #fdf6ec; border-radius: 9px; color: #6b4a2a; }
+
+/* ── FIX2：物料库并入工作区外壳 ───────────────────────────── */
+/* 左树底部的历史物料入口：替代页内"另一套页签"，与分类树同一交互 */
+.ml2-tree-divider { height: 1px; margin: 6px 8px; background: #e9e6e1; }
+.ml2-tree-legacy { color: #5c6862; }
+.ml2-tree-legacy.active { background: var(--accent-soft, #e7eef7); color: var(--accent, #1b55aa); box-shadow: inset 2px 0 var(--accent, #1b55aa); }
+/* 外壳接管高度：页面本身只负责撑满，栅格由 .wb-home 决定 */
+.workspace-shell .ml2-page { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 0; }
+.workspace-shell .ml2-page > .wb-home { flex: 1; min-height: 0; }
+.workspace-shell .ml2-home .wb-home-main { gap: 0; }
+.workspace-shell .ml2-home .wb-home-detail { max-height: none; }
+.workspace-shell .ml2-tree-search { padding: 6px 8px 4px; }
+.workspace-shell .ml2-home .wb-home-table td:first-child { font-weight: 500; }
+/* 六列采用 colgroup 的精确像素宽；表格宽等于六列之和，宽屏也不自动均分。 */
+.workspace-shell .ml2-home .ml2-resizable-table { width: auto; table-layout: fixed; }
+.workspace-shell .ml2-home .ml2-resizable-table td { overflow: hidden; }
+.workspace-shell .ml2-home .ml2-resizable-table th { user-select: none; }
+.workspace-shell .ml2-home .ml2-resizable-table th > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.workspace-shell .ml2-home .ml2-resizable-table td { height: auto; min-height: 34px; white-space: normal; text-overflow: clip; }
+.workspace-shell .ml2-home .ml2-resizable-table td .wb-engineering-name {
+  display: flex; flex-wrap: wrap; align-items: center; min-width: 0; overflow: visible;
+}
+.workspace-shell .ml2-home .ml2-resizable-table td .wb-engineering-name strong {
+  flex: 1 1 150px; min-width: 0; overflow: visible; text-overflow: clip;
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.45;
+}
+.workspace-shell .ml2-home .ml2-resizable-table .ml2-sub-code {
+  flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.workspace-shell .ml2-home .ml2-resizable-table tr.wb-home-doc:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.ml2-material-head-cell { min-width: 0; }
+.ml2-material-column-resizer {
+  /* 拖柄中线就是列宽边界；8px 以上命中区跨在边界两侧，不靠视觉线偏一侧。 */
+  position: absolute; z-index: 1; top: 0; right: -5px; bottom: 0; width: 10px;
+  padding: 0; border: 0; background: transparent; cursor: col-resize; touch-action: none;
+}
+.ml2-material-column-resizer::after {
+  content: ''; position: absolute; top: 3px; bottom: 3px; left: 5px;
+  width: 1px; background: #d4dad6;
+}
+.ml2-material-column-resizer:hover::after,
+.ml2-material-column-resizer:focus-visible::after { left: 4px; width: 3px; background: #7c9785; }
+.ml2-material-column-resizer:focus-visible { outline: 2px solid #7c9785; outline-offset: 0; border-radius: 4px; }
+.ml2-material-column-resizer.is-last { right: -5px; }
+body.is-ml2-column-resizing { cursor: col-resize; user-select: none; }
+/* 左树只纵向滚动：分类层级深时不出现横向滚动条 */
+.workspace-shell .ml2-home .wb-folder-tree { overflow-x: hidden; overflow-y: auto; }
+.ml2-home .ml2-tree-node { min-width: 0; }
+.ml2-home .ml2-tree-label { min-width: 0; }

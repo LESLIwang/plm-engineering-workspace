@@ -1,0 +1,192 @@
+{
+  "snapshotId": "fixture-demo-tree-v2",
+  "version": "fixture-2",
+  "digest": "example-recomputed-on-start",
+  "note": "示例工程分类树，请按本组织的技术分类调整。",
+  "nodes": [
+    {
+      "nodeId": "n-root-assembly",
+      "path": "整机与总成",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-struct",
+      "path": "结构件",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-ee",
+      "path": "电子电气",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-misc",
+      "path": "辅料与包装",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-soft",
+      "path": "软件与服务",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-tool",
+      "path": "工装与设备",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-root-other",
+      "path": "其他",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-struct",
+      "path": "结构件",
+      "leaf": false,
+      "engineeringTypeIds": []
+    },
+    {
+      "nodeId": "n-custom",
+      "path": "定制件",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T05"
+      ]
+    },
+    {
+      "nodeId": "n-suite",
+      "path": "整机与总成 / 成品 / 销售套件",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T01"
+      ]
+    },
+    {
+      "nodeId": "n-product",
+      "path": "整机与总成 / 成品 / 产品整机",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T02"
+      ]
+    },
+    {
+      "nodeId": "n-assy",
+      "path": "整机与总成 / 半成品 / 组件",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T03"
+      ]
+    },
+    {
+      "nodeId": "n-pcba",
+      "path": "整机与总成 / 半成品 / PCBA",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T07"
+      ]
+    },
+    {
+      "nodeId": "n-pcb",
+      "path": "电子电气 / 板卡 / PCB",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T08"
+      ]
+    },
+    {
+      "nodeId": "n-elec",
+      "path": "电子电气 / 器件 / 电子料",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T09"
+      ]
+    },
+    {
+      "nodeId": "n-wire",
+      "path": "电子电气 / 器件 / 线束",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T10"
+      ]
+    },
+    {
+      "nodeId": "n-cons",
+      "path": "辅料与包装 / 耗材",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T11"
+      ]
+    },
+    {
+      "nodeId": "n-pkg",
+      "path": "辅料与包装 / 包材",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T12"
+      ]
+    },
+    {
+      "nodeId": "n-soft",
+      "path": "软件与服务 / 软件程序",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T13"
+      ]
+    },
+    {
+      "nodeId": "n-tool",
+      "path": "工装与设备 / 工具",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T14"
+      ]
+    },
+    {
+      "nodeId": "n-fixture",
+      "path": "工装与设备 / 工装",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T15"
+      ]
+    },
+    {
+      "nodeId": "n-equip",
+      "path": "工装与设备 / 设备",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T16"
+      ]
+    },
+    {
+      "nodeId": "n-other",
+      "path": "其他 / 其他物料",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T17"
+      ]
+    },
+    {
+      "nodeId": "n-mach",
+      "path": "结构件 / 加工件",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T04"
+      ]
+    },
+    {
+      "nodeId": "n-std",
+      "path": "结构件 / 标准件",
+      "leaf": true,
+      "engineeringTypeIds": [
+        "T06"
+      ]
+    }
+  ]
+}

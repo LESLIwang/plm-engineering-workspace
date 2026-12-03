@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+*.db*
+*.sqlite*
+data/
+uploads/
+backups/
+*.xlsx
+*.xls
+*.pem
+*.key
+*.p12
+*.pfx
+*.db-wal
+*.db-shm

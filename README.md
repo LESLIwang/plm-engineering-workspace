@@ -4,15 +4,11 @@
 
 **项目状态**　当前版本正在内测。这个仓库先公开项目介绍。源代码和部署包将在完成代码、数据与第三方许可证审查后，再确定开放范围。
 
-[![PLM 内打开的双零件 STEP 外形预览](media/step-view.png)](#plm-20-本地试用)
-
-*2.0 本地试用实拍：在资料区打开双零件装配，可切换等轴和侧视。*
-
 ## 操作演示
 
-[建料与资料](#物料创建与资料) · [工程 BOM](#搭建工程-bom) · [审批与 ERP](#发布审批与-erp) · [采购下载](#采购下载) · [移交与升版](#维护权与版本) · [2.0 预览与反馈](#plm-20-本地试用)
+[建料与资料](#物料创建与资料) · [工程 BOM](#搭建工程-bom) · [审批与 ERP](#发布审批与-erp) · [采购下载](#采购下载) · [移交与升版](#维护权与版本) · [2.0 预览与反馈](#工程预览与页面反馈)
 
-每张动图演示一项操作。点击图片可单独查看大图。
+每张动图展示一项工作，从选择对象、操作到核对结果。11 项采用真实工作区画面，鼠标轨迹按操作位置重现。两项采购演示重现下载步骤，并实际打开示例 PDF 和 ZIP 核对内容。点击图片可查看原尺寸。
 
 ## 物料创建与资料
 
@@ -20,45 +16,45 @@
 
 从工作簿逐行预览，一次创建一批物料草稿。
 
-[![批量建料的鼠标操作演示](media/batch-materials.gif)](media/batch-materials.gif)
+[![批量建料的鼠标操作演示](media/batch-materials.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/batch-materials.gif)
 
 ### 新建一颗物料
 
 填写名称、规格和工程类型，创建后从 Home 继续整理。
 
-[![新建一颗物料的鼠标操作演示](media/single-material.gif)](media/single-material.gif)
+[![新建一颗物料的鼠标操作演示](media/single-material.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/single-material.gif)
 
 ### 上传采购资料
 
 文件归入指定物料版本的采购资料目录。
 
-[![上传采购资料的鼠标操作演示](media/attach.gif)](media/attach.gif)
+[![上传采购资料的鼠标操作演示](media/attach.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/attach.gif)
 
 ### 搭建工程 BOM
 
 向父件草稿批量加入子件，明确每一行的版本和用量。
 
-[![搭建工程 BOM的鼠标操作演示](media/bom.gif)](media/bom.gif)
+[![搭建工程 BOM的鼠标操作演示](media/bom.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/bom.gif)
 
 ## 发布审批与 ERP
 
 ### 提交发布申请
 
-按物料永久号加入草稿；提交后本次版本冻结。
+按物料永久号加入草稿，提交后本次版本冻结。
 
-[![提交发布申请的鼠标操作演示](media/apply.gif)](media/apply.gif)
+[![提交发布申请的鼠标操作演示](media/apply.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/apply.gif)
 
 ### 办理发布审批
 
 查看提交时的冻结内容，再对当前物料作出审批决定。
 
-[![办理发布审批的鼠标操作演示](media/approve.gif)](media/approve.gif)
+[![办理发布审批的鼠标操作演示](media/approve.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/approve.gif)
 
 ### ERP 表格交接
 
-领取审批通过的物料，导出基础表、回填编码，再生成组织表。图中演示表格交接。
+领取审批通过的物料，导出基础表、回填编码，再生成组织表。PLM 内的表格实际生成，金蝶发号与审核回执采用演示数据。
 
-[![ERP 表格交接的鼠标操作演示](media/erp.gif)](media/erp.gif)
+[![ERP 表格交接的鼠标操作演示](media/erp.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/erp.gif)
 
 ## 采购下载
 
@@ -66,13 +62,13 @@
 
 打开目标版本，只取该物料的一份采购资料。
 
-[![下载单份采购文件的鼠标操作演示](media/purchase-file.gif)](media/purchase-file.gif)
+[![下载单份采购文件的鼠标操作演示](media/purchase-file.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/purchase-file.gif)
 
 ### 打包下载 BOM 采购资料
 
 从已发布版本一次取齐下级采购文件，ZIP 内按物料分目录。
 
-[![打包下载 BOM 采购资料的鼠标操作演示](media/purchase-zip.gif)](media/purchase-zip.gif)
+[![打包下载 BOM 采购资料的鼠标操作演示](media/purchase-zip.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/purchase-zip.gif)
 
 ## 维护权与版本
 
@@ -80,29 +76,33 @@
 
 选择下一位维护人，填写原因后确认移交。
 
-[![移交维护权的鼠标操作演示](media/handover.gif)](media/handover.gif)
+[![移交维护权的鼠标操作演示](media/handover.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/handover.gif)
 
 ### 从已发布版本升版
 
 从已发布版本发起升版，后续设计修改写入新草稿。
 
-[![从已发布版本升版的鼠标操作演示](media/revise.gif)](media/revise.gif)
+[![从已发布版本升版的鼠标操作演示](media/revise.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/revise.gif)
 
-## PLM 2.0 本地试用
+## 工程预览与页面反馈
 
-下面两项已在本地试用构建通过岗位演练。公网内测站目前仍运行稳定版。
+这两项已部署到公网内测版。内测人员可使用自己的账号，在有权查看的物料版本上体验。
+
+[![PLM 内打开的双零件 STEP 外形预览](media/step-view.png)](#工程预览与页面反馈)
+
+*试用构建实拍，双零件合成装配。可在附件预览中切换等轴和侧视。*
 
 ### 查看 STEP 装配外形
 
 打开附件后按需生成等轴和侧视图，大装配列明真实外形、外框和省略件数。
 
-[![查看 STEP 装配外形的鼠标操作演示](media/step.gif)](media/step.gif)
+[![查看 STEP 装配外形的鼠标操作演示](media/step.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/step.gif)
 
 ### 框选反馈配图
 
 点选问题控件，上传截图并框出一行，让管理员准确读到料号和数量。
 
-[![框选反馈配图的鼠标操作演示](media/feedback.gif)](media/feedback.gif)
+[![框选反馈配图的鼠标操作演示](media/feedback.gif)](https://raw.githubusercontent.com/LESLIwang/plm-engineering-workspace/main/media/feedback.gif)
 
 ## 从一个零件到一套可采购的组件
 
